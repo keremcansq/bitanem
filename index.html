@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.page.active {
+  display: flex;
+}
+
+img {
+  max-width: 90%;
+  max-height: 80%;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  font-size: 18px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="hal-buki.mp3" preload="auto"></audio>
+
+<div class="page active" id="p1">
+  <img src="sayfa1.png">
+  <button onclick="go(2)">MEKTUBU AL</button>
+</div>
+
+<div class="page" id="p2">
+  <img src="sayfa2.png">
+  <button onclick="go(3)">AÇ</button>
+</div>
+
+<div class="page" id="p3">
+  <img src="sayfa3.png">
+</div>
+
+<div class="page" id="p4">
+  <img src="sayfa4.png">
+</div>
+
+<script>
+const music = document.getElementById("music");
+let started = false;
+
+function startMusic() {
+  if (!started) {
+    music.play().catch(() => {});
+    started = true;
+  }
+}
+
+function go(n) {
+  startMusic();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('p' + n).classList.add('active');
+}
+
+document.getElementById('p3').addEventListener('click', function () {
+  go(4);
+});
+</script>
+
+</body>
+</html>
+
